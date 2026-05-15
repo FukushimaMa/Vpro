@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>やさいかんさつアプリ</title>
+  <style>
+    body {
+      font-family: "Meiryo", "Hiragino Sans", sans-serif;
+      margin: 0;
+      background: #f3f8ef;
+      color: #263326;
+    }
+
+    header {
+      background: linear-gradient(135deg, #43a047, #81c784);
+      color: white;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #2e7d32;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      color: #2e7d32;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 1px solid #cfd8dc;
+      padding: 12px;
+      margin-top: 6px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      background: #43a047;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button.secondary {
+      background: #607d8b;
+    }
+
+    button.danger {
+      background: #e53935;
+    }
+
+    button.blue {
+      background: #1976d2;
+    }
+
+    .hint {
+      background: #e8f5e9;
+      border-left: 6px solid #43a047;
+      padding: 12px;
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+
+    .dx {
+      background: #e3f2fd;
+      border-left: 6px solid #1976d2;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .preview {
+      max-width: 100%;
+      border-radius: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .record {
+      border: 2px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+      background: #fffdf7;
+    }
+
+    .record img {
+      max-width: 100%;
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .timelineItem {
+      border: 2px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fffdf7;
+    }
+
+    .timelineItem img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: .85rem;
+      margin: 3px;
+      font-weight: bold;
+    }
+
+    .tagBlue {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .summaryBox {
+      background: #f1f8e9;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .small {
+      color: #607d8b;
+      font-size: .9rem;
+    }
+
+    .printTitle {
+      display: none;
+    }
+
+    @media print {
+      header, .no-print, button, input, select, textarea, label {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+
+      .printTitle {
+        display: block;
+        text-align: center;
+        font-size: 1.6rem;
+        font-weight: bold;
+      }
+
+      .timelineItem, .record {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 やさいかんさつアプリ</h1>
+    <p>しゃしん・こえ・つちくらべ・ふりかえり</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>📌 つかいかた</h2>
+      <div class="hint">
+        クロームブックでは、かくところをおしてから、こえで入力します。<br>
+        かおはうつさず、やさい・はっぱ・つち・み・水のようすをしゃしんにのこしましょう。
+      </div>
+      <div class="hint dx" style="margin-top:12px;">
+        ポイント：たいけんを「しゃしん」と「ことば」でのこし、あとでくらべて考えます。
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>📝 きょうのきろく</h2>
+
+      <div class="grid">
+        <div>
+          <label>ひにち</label>
+          <input type="date" id="date" />
+        </div>
+
+        <div>
+          <label>きろくするばしょ</label>
+          <select id="place">
+            <option value="みんなのはたけ">みんなのはたけ</option>
+            <option value="じぶんのうえきばち">じぶんのうえきばち</option>
+          </select>
+        </div>
+
+        <div>
+          <label>つちのしゅるい</label>
+          <select id="soil">
+            <option value="えいよう入りのつち">えいよう入りのつち</option>
+            <option value="そのままのつち">そのままのつち</option>
+            <option value="じぶんのはちのつち">じぶんのはちのつち</option>
+          </select>
+        </div>
+
+        <div>
+          <label>やさい</label>
+          <select id="vegetable">
+            <option value="ミニトマト">ミニトマト</option>
+            <option value="ナス">ナス</option>
+            <option value="キュウリ">キュウリ</option>
+            <option value="ピーマン">ピーマン</option>
+            <option value="オクラ">オクラ</option>
+            <option value="バジル">バジル</option>
+            <option value="ズッキーニ">ズッキーニ</option>
+          </select>
+        </div>
+
+        <div>
+          <label>チーム・やくわり</label>
+          <select id="role">
+            <option value="みず">みず</option>
+            <option value="かんさつ">かんさつ</option>
+            <option value="じょうほう">じょうほう</option>
+            <option value="じぶんのきろく">じぶんのきろく</option>
+          </select>
+        </div>
+      </div>
+
+      <label>しゃしん</label>
+      <input type="file" id="photo" accept="image/*" capture="environment" />
+      <img id="preview" class="preview" alt="しゃしんプレビュー" />
+
+      <label>きづいたこと・かんがえたこと</label>
+      <textarea id="memo" placeholder="こえで入力してもOK。れい：きのうよりはっぱがおおきい。"></textarea>
+
+      <button onclick="saveRecord()">きろくをほぞんする</button>
+      <button class="secondary" onclick="downloadData()">きろくをダウンロード</button>
+      <button class="danger" onclick="clearAll()">ぜんぶのきろくをけす</button>
+    </section>
+
+    <section class="card no-print">
+      <h2>🔍 ふりかえり</h2>
+      <p class="small">やさい・ばしょ・つちでしぼって、古い順にしゃしんとことばを見返します。</p>
+
+      <div class="grid">
+        <div>
+          <label>見たいやさい</label>
+          <select id="filterVeg">
+            <option value="all">ぜんぶ</option>
+            <option value="ミニトマト">ミニトマト</option>
+            <option value="ナス">ナス</option>
+            <option value="キュウリ">キュウリ</option>
+            <option value="ピーマン">ピーマン</option>
+            <option value="オクラ">オクラ</option>
+            <option value="バジル">バジル</option>
+            <option value="ズッキーニ">ズッキーニ</option>
+          </select>
+        </div>
+
+        <div>
+          <label>見たいばしょ</label>
+          <select id="filterPlace">
+            <option value="all">ぜんぶ</option>
+            <option value="みんなのはたけ">みんなのはたけ</option>
+            <option value="じぶんのうえきばち">じぶんのうえきばち</option>
+          </select>
+        </div>
+
+        <div>
+          <label>見たいつち</label>
+          <select id="filterSoil">
+            <option value="all">ぜんぶ</option>
+            <option value="えいよう入りのつち">えいよう入りのつち</option>
+            <option value="そのままのつち">そのままのつち</option>
+            <option value="じぶんのはちのつち">じぶんのはちのつち</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="blue" onclick="renderReflection()">ふりかえる</button>
+      <button class="secondary" onclick="window.print()">ふりかえりをいんさつ</button>
+    </section>
+
+    <section class="card">
+      <div class="printTitle">やさいかんさつ ふりかえり</div>
+      <h2>🌱 ふりかえり</h2>
+      <div id="reflectionSummary" class="summaryBox">
+        <p class="small">「ふりかえる」をおすと、まとめが出ます。</p>
+      </div>
+
+      <div class="no-print">
+        <label>わかったこと</label>
+        <textarea id="learned" placeholder="例：えいよう入りのつちの方が、はっぱが大きくなった。"></textarea>
+
+        <label>つぎにためしたいこと</label>
+        <textarea id="nextTry" placeholder="れい：水のりょうをそろえてくらべたい。"></textarea>
+
+        <button onclick="saveReflectionMemo()">ふりかえりをほぞん</button>
+      </div>
+
+      <div id="savedReflection" class="summaryBox"></div>
+      <div id="reflectionTimeline" class="timeline"></div>
+    </section>
+
+    <section class="card">
+      <h2>📚 きろくいちらん</h2>
+      <div id="records"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "yasai_records_dx_v1";
+    const REFLECTION_KEY = "yasai_reflection_dx_v1";
+    const dateInput = document.getElementById("date");
+    const photoInput = document.getElementById("photo");
+    const preview = document.getElementById("preview");
+
+    dateInput.valueAsDate = new Date();
+
+    let photoData = "";
+
+    photoInput.addEventListener("change", function () {
+      const file = photoInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        photoData = e.target.result;
+        preview.src = photoData;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function getRecords() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    }
+
+    function setRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function saveRecord() {
+      const record = {
+        id: Date.now(),
+        date: document.getElementById("date").value,
+        place: document.getElementById("place").value,
+        soil: document.getElementById("soil").value,
+        vegetable: document.getElementById("vegetable").value,
+        role: document.getElementById("role").value,
+        memo: document.getElementById("memo").value,
+        photo: photoData
+      };
+
+      if (!record.memo && !record.photo) {
+        alert("気づいたことかしゃしんを入れてください。");
+        return;
+      }
+
+      const records = getRecords();
+      records.unshift(record);
+      setRecords(records);
+
+      document.getElementById("memo").value = "";
+      photoInput.value = "";
+      photoData = "";
+      preview.style.display = "none";
+
+      renderRecords();
+      renderReflection();
+    }
+
+    function deleteRecord(id) {
+      const records = getRecords().filter(r => r.id !== id);
+      setRecords(records);
+      renderRecords();
+      renderReflection();
+    }
+
+    function renderRecords() {
+      const records = getRecords();
+      const area = document.getElementById("records");
+
+      if (records.length === 0) {
+        area.innerHTML = "<p class='small'>まだきろくはありません。</p>";
+        return;
+      }
+
+      area.innerHTML = records.map(r => `
+        <div class="record">
+          <div>
+            <span class="tag">${r.date}</span>
+            <span class="tag">${r.place}</span>
+            <span class="tag">${r.soil}</span>
+            <span class="tag">${r.vegetable}</span>
+            <span class="tag">${r.role}</span>
+          </div>
+          <p>${escapeHtml(r.memo || "")}</p>
+          ${r.photo ? `<img src="${r.photo}" alt="観察しゃしん">` : ""}
+          <button class="danger no-print" onclick="deleteRecord(${r.id})">このきろくをけす</button>
+        </div>
+      `).join("");
+    }
+
+    function getFilteredRecords() {
+      const veg = document.getElementById("filterVeg").value;
+      const place = document.getElementById("filterPlace").value;
+      const soil = document.getElementById("filterSoil").value;
+
+      return getRecords()
+        .filter(r => veg === "all" || r.vegetable === veg)
+        .filter(r => place === "all" || r.place === place)
+        .filter(r => soil === "all" || r.soil === soil)
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+    }
+
+    function renderReflection() {
+      const filtered = getFilteredRecords();
+      const summary = document.getElementById("reflectionSummary");
+      const timeline = document.getElementById("reflectionTimeline");
+
+      if (filtered.length === 0) {
+        summary.innerHTML = "<p class='small'>きろくがありません。えらぶものをかえてみましょう。</p>";
+        timeline.innerHTML = "";
+        return;
+      }
+
+      const vegCount = countBy(filtered, "vegetable");
+      const soilCount = countBy(filtered, "soil");
+      const placeCount = countBy(filtered, "place");
+      const firstDate = filtered[0].date;
+      const lastDate = filtered[filtered.length - 1].date;
+
+      summary.innerHTML = `
+        <h3>まとめ</h3>
+        <p><span class="tag tagBlue">きろく ${filtered.length}</span>
+        <span class="tag tagBlue">${firstDate} から ${lastDate}</span></p>
+        <p><strong>やさい：</strong>${toCountText(vegCount)}</p>
+        <p><strong>つち：</strong>${toCountText(soilCount)}</p>
+        <p><strong>ばしょ：</strong>${toCountText(placeCount)}</p>
+        <p class="small">しゃしんを古い順に見ると、せいちょうのへんかを見つけやすいです。</p>
+      `;
+
+      timeline.innerHTML = filtered.map((r, index) => `
+        <div class="timelineItem">
+          <div><span class="tag">${index + 1}</span><span class="tag">${r.date}</span></div>
+          <div>
+            <span class="tag">${r.vegetable}</span>
+            <span class="tag">${r.place}</span>
+            <span class="tag">${r.soil}</span>
+          </div>
+          ${r.photo ? `<img src="${r.photo}" alt="観察しゃしん">` : ""}
+          <p>${escapeHtml(r.memo || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    function saveReflectionMemo() {
+      const reflection = {
+        learned: document.getElementById("learned").value,
+        nextTry: document.getElementById("nextTry").value,
+        savedAt: new Date().toLocaleString("ja-JP")
+      };
+
+      localStorage.setItem(REFLECTION_KEY, JSON.stringify(reflection));
+      renderSavedReflection();
+      alert("ふりかえりをほぞんしました。");
+    }
+
+    function renderSavedReflection() {
+      const area = document.getElementById("savedReflection");
+      const data = JSON.parse(localStorage.getItem(REFLECTION_KEY) || "null");
+
+      if (!data || (!data.learned && !data.nextTry)) {
+        area.innerHTML = "<p class='small'>ほぞんしたふりかえりはまだありません。</p>";
+        return;
+      }
+
+      area.innerHTML = `
+        <h3>ほぞんしたふりかえり</h3>
+        <p><strong>わかったこと：</strong><br>${escapeHtml(data.learned || "")}</p>
+        <p><strong>つぎにためしたいこと：</strong><br>${escapeHtml(data.nextTry || "")}</p>
+        <p class="small">ほぞんした日：${data.savedAt}</p>
+      `;
+    }
+
+    function countBy(records, key) {
+      return records.reduce((acc, r) => {
+        acc[r[key]] = (acc[r[key]] || 0) + 1;
+        return acc;
+      }, {});
+    }
+
+    function toCountText(obj) {
+      return Object.entries(obj)
+        .map(([name, count]) => `${name} ${count}こ`)
+        .join("、");
+    }
+
+    function clearAll() {
+      if (confirm("ぜんぶのきろくを消しますか？")) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(REFLECTION_KEY);
+        renderRecords();
+        renderReflection();
+        renderSavedReflection();
+      }
+    }
+
+    function downloadData() {
+      const data = {
+        records: getRecords(),
+        reflection: JSON.parse(localStorage.getItem(REFLECTION_KEY) || "null")
+      };
+      const text = JSON.stringify(data, null, 2);
+      const blob = new Blob([text], {type: "application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "yasai_kansatsu_dx_records.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(match) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[match];
+      });
+    }
+
+    renderRecords();
+    renderReflection();
+    renderSavedReflection();
+  </script>
+</body>
+</html>
